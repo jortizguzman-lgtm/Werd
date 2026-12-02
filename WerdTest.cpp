@@ -72,10 +72,15 @@ TEST(WerdTest, distance_equal) {
 
 TEST(WerdTest, distance_over) {
   Werd game("Secret");
-  ASSERT_EQ( 2, game.distance("Secretcy") );
+  ASSERT_EQ( 6, game.distance("Secretcy") );
 }
 
 TEST(WerdTest, distance_under) {
+  Werd game("Secre");
+  ASSERT_EQ( 5, game.distance("Secret") );
+}
+
+TEST(WerdTest, distance_same_word_case_diff) {
   Werd game("Secret");
-  ASSERT_EQ( 2, game.distance("Secretcy") );
+  ASSERT_EQ( 0, game.distance("SECRET") );
 }
